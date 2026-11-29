@@ -1,0 +1,74 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  body {
+    background-color: #191A1A;
+    color: #F1EEE8;
+    font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  }
+
+  /* Custom restrained scrollbars */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #191A1A;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #393B3A;
+    border-radius: 4px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #4C4F4D;
+  }
+}
+
+/* Custom seek/volume range inputs */
+input[type="range"].vox-range {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type="range"].vox-range::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 2px;
+  background: #393B3A;
+}
+
+input[type="range"].vox-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 12px;
+  width: 12px;
+  border-radius: 9999px;
+  background: #C69A55;
+  margin-top: -4px;
+  transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+input[type="range"].vox-range:hover::-webkit-slider-thumb {
+  background: #D5AC70;
+  transform: scale(1.15);
+}
+
+input[type="range"].vox-range:focus-visible {
+  outline: 2px solid #C69A55;
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
